@@ -1,0 +1,33 @@
+# Removes LiDAR points that hit the cart itself or the person pushing it.
+# Boxes are in base_link (cart center, x forward, y left), meters.
+# MEASURE THE CART and replace the placeholders.
+scan_filter:
+  ros__parameters:
+    # The cart's own frame and columns: cart footprint plus ~3 cm margin.
+    filter1:
+      name: cart_body
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_link
+        min_x: -0.33   # rear edge of cart  (placeholder: 0.60 m long cart)
+        max_x: 0.33    # front edge of cart
+        min_y: -0.28   # right edge         (placeholder: 0.50 m wide cart)
+        max_y: 0.28    # left edge
+        min_z: -1.0
+        max_z: 2.0
+        invert: false
+
+    # The person pushing: a zone behind the cart. Delete this filter once the
+    # motors drive the cart, so it can see obstacles behind it again.
+    filter2:
+      name: pusher
+      type: laser_filters/LaserScanBoxFilter
+      params:
+        box_frame: base_link
+        min_x: -1.20   # 0.9 m behind the rear edge
+        max_x: -0.33   # rear edge of cart (match filter1 min_x)
+        min_y: -0.60
+        max_y: 0.60
+        min_z: -1.0
+        max_z: 2.0
+        invert: false

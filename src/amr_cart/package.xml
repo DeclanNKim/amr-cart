@@ -20,7 +20,9 @@
 
   <!-- Hardware: Arduino serial link + LiDAR -->
   <exec_depend>python3-serial</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
   <exec_depend>rplidar_ros</exec_depend>
+  <exec_depend>laser_filters</exec_depend>
 
   <!-- Localization, mapping, navigation -->
   <exec_depend>robot_localization</exec_depend>

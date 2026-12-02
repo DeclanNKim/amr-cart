@@ -1,0 +1,9 @@
+# Arduino encoder bridge. Measured values; fine-tune with BRINGUP.md step 3.4.
+serial_bridge:
+  ros__parameters:
+    port: /dev/arduino
+    baud: 115200
+    counts_per_rev: 384.5     # goBILDA 5202 13.7:1, counted on all encoder edges
+    wheel_diameter: 0.09525   # m  (3.75 in)
+    wheelbase: 0.48895        # m  front axle to rear axle, center to center (19.25 in)
+    track_width: 0.38735      # m  left wheel to right wheel, center to center (15.25 in)

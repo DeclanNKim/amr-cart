@@ -1,0 +1,11 @@
+# Stable device names for the AMR cart, so ttyUSB/ttyACM numbering can't swap.
+# Install:  sudo cp udev/99-amr-cart.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# RPLiDAR A1 (CP2102 USB-serial adapter) -> /dev/rplidar
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="rplidar", MODE="0666"
+
+# Arduino Uno R4 WiFi (running sketch) -> /dev/arduino
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="1002", SYMLINK+="arduino", MODE="0666"
+
+# Arduino boards in upload/bootloader mode (same rule Arduino's own installer adds)
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="2341", MODE:="0666"
